@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Verificación +18 | Diego Jose Trader</title>
-  <meta
-    name="description"
-    content="Verificación de edad +18 para acceder al chat directo de Diego Jose Trader en Telegram."
-  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,14 +14,11 @@
     :root {
       --bg-base: #07080a;
       --bg-panel: linear-gradient(165deg, #171c25 0%, #0d1015 55%, #080a0e 100%);
-      --header-bg: rgba(10, 12, 16, 0.86);
       --border-steel: rgba(163, 177, 198, 0.14);
       --border-top-highlight: rgba(255, 255, 255, 0.16);
       --text-primary: #f8fafc;
       --text-secondary: #9aa5b4;
-      --text-muted: #647080;
       --neon: #39ff14;
-      --neon-glow: rgba(57, 255, 20, 0.24);
       --neon-muted: rgba(57, 255, 20, 0.1);
       --neon-border: rgba(57, 255, 20, 0.34);
       --danger-bg: rgba(239, 68, 68, 0.1);
@@ -43,14 +36,11 @@
     body.light-theme {
       --bg-base: #eef2f6;
       --bg-panel: linear-gradient(165deg, #ffffff 0%, #f4f7fb 60%, #e9eef5 100%);
-      --header-bg: rgba(255, 255, 255, 0.88);
       --border-steel: rgba(15, 23, 42, 0.14);
       --border-top-highlight: rgba(255, 255, 255, 0.9);
       --text-primary: #0f172a;
       --text-secondary: #475569;
-      --text-muted: #64748b;
       --neon: #15803d;
-      --neon-glow: rgba(21, 128, 61, 0.14);
       --neon-muted: rgba(21, 128, 61, 0.1);
       --neon-border: rgba(21, 128, 61, 0.34);
       --danger-bg: rgba(220, 38, 38, 0.08);
@@ -75,8 +65,9 @@
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
       -webkit-font-smoothing: antialiased;
       background-image: var(--body-grad);
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -84,96 +75,6 @@
 
     .mono {
       font-family: 'JetBrains Mono', monospace;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border-steel);
-      background: var(--header-bg);
-      backdrop-filter: blur(16px);
-    }
-
-    .navbar {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .avatar-frame {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, var(--neon), #334155 60%, var(--neon));
-      box-shadow: 0 0 16px var(--neon-glow);
-      flex-shrink: 0;
-    }
-
-    .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      background-color: #141820;
-    }
-
-    .brand-name {
-      display: block;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-role {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .back-link {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-steel);
-      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .back-link:hover {
-      color: var(--neon);
-      border-color: var(--neon-border);
-      background: var(--neon-muted);
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 20px 80px;
     }
 
     .gate-card {
@@ -364,14 +265,6 @@
       border-color: var(--neon-border);
     }
 
-    footer {
-      border-top: 1px solid var(--border-steel);
-      padding: 20px 0 28px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
     @media (max-width: 520px) {
       .choices-grid {
         grid-template-columns: 1fr;
@@ -384,69 +277,48 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="container navbar">
-      <a href="index.html" class="brand">
-        <div class="avatar-frame">
-          <img
-            src="https://lh3.googleusercontent.com/d/1tCWbA-ydoZwr6selsT3HxDo9JP70WQPU"
-            alt="Diego Jose Trader"
-            referrerpolicy="no-referrer"
-          />
-        </div>
-        <div>
-          <span class="brand-name">Diego Jose Trader</span>
-          <span class="brand-role mono">Trader Profesional Rentable</span>
-        </div>
-      </a>
-      <a href="index.html" class="back-link">← Volver al inicio</a>
+  <section class="gate-card" aria-label="Verificación de edad +18">
+    <div class="age-badge mono">VERIFICACIÓN DE EDAD +18</div>
+
+    <h1>¿Tenés <span>18 o más</span>?</h1>
+    <p class="gate-lead">
+      Para continuar, confirmá que sos mayor de edad y te redirigimos directo al chat de Diego en Telegram.
+    </p>
+
+    <div class="privacy-box">
+      <span aria-hidden="true">🔒</span>
+      <div>
+        <strong>Sin registro de datos:</strong> al pulsar <strong>Sí</strong> confirmás que tenés 18 años o más.
+        <strong>No pedimos tu fecha de nacimiento ni guardamos tu respuesta.</strong>
+      </div>
     </div>
-  </header>
 
-  <main>
-    <section class="gate-card" aria-label="Verificación de edad +18">
-      <div class="age-badge mono">VERIFICACIÓN DE EDAD +18</div>
+    <div class="choices-grid">
+      <button type="button" class="btn-yes" id="confirmAdultBtn">
+        ✓ Sí, tengo 18 o más
+      </button>
+      <button type="button" class="btn-no" id="denyMinorBtn">
+        ✕ No, soy menor de 18
+      </button>
+    </div>
 
-      <h1>¿Tenés <span>18 o más</span>?</h1>
-      <p class="gate-lead">
-        Para continuar, confirmá que sos mayor de edad y te redirigimos directo al chat de Diego en Telegram.
-      </p>
+    <div class="feedback-box confirmed" id="confirmedBox" role="status" aria-live="polite">
+      <strong>Edad confirmada (+18).</strong> Redirigiendo al chat privado de <strong>@diegojosetrader</strong> en Telegram...
+      <a
+        href="https://t.me/diegojosetrader?text=%C2%A1Hola%20Diego!%20Confirm%C3%A9%20que%20tengo%2018%20a%C3%B1os%20o%20m%C3%A1s%20y%20quiero%20recibir%20una%20ayuda."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="direct-tg-fallback"
+        id="directTgLink"
+      >
+        Abrir chat de @diegojosetrader ahora →
+      </a>
+    </div>
 
-      <div class="privacy-box">
-        <span aria-hidden="true">🔒</span>
-        <div>
-          <strong>Sin registro de datos:</strong> al pulsar <strong>Sí</strong> confirmás que tenés 18 años o más.
-          <strong>No pedimos tu fecha de nacimiento ni guardamos tu respuesta.</strong>
-        </div>
-      </div>
-
-      <div class="choices-grid">
-        <button type="button" class="btn-yes" id="confirmAdultBtn">
-          ✓ Sí, tengo 18 o más
-        </button>
-        <button type="button" class="btn-no" id="denyMinorBtn">
-          ✕ No, soy menor de 18
-        </button>
-      </div>
-
-      <div class="feedback-box confirmed" id="confirmedBox" role="status" aria-live="polite">
-        <strong>Edad confirmada (+18).</strong> Redirigiendo al chat privado de <strong>@diegojosetrader</strong> en Telegram...
-        <a
-          href="https://t.me/diegojosetrader?text=%C2%A1Hola%20Diego!%20Confirm%C3%A9%20que%20tengo%2018%20a%C3%B1os%20o%20m%C3%A1s%20y%20quiero%20recibir%20una%20ayuda."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="direct-tg-fallback"
-          id="directTgLink"
-        >
-          Abrir chat de @diegojosetrader ahora →
-        </a>
-      </div>
-
-      <div class="feedback-box minor" id="minorBox" role="alert">
-        <strong>Acceso restringido:</strong> este espacio está destinado únicamente a personas mayores de 18 años. No se guardó ninguna información.
-      </div>
-    </section>
-  </main>
+    <div class="feedback-box minor" id="minorBox" role="alert">
+      <strong>Acceso restringido:</strong> este espacio está destinado únicamente a personas mayores de 18 años. No se guardó ninguna información.
+    </div>
+  </section>
 
   <button
     type="button"
@@ -461,12 +333,6 @@
       <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
     </svg>
   </button>
-
-  <footer>
-    <div class="container">
-      <strong>Diego Jose Trader</strong> • diegoayudas.com — No pedimos fecha de nacimiento ni guardamos tu respuesta.
-    </div>
-  </footer>
 
   <script>
     (function initAgeGate() {
