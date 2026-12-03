@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verificación +18 | Diego Jose Trader</title>
+  <title>Acceso +18 | Diego Jose Trader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -12,45 +12,32 @@
   />
   <style>
     :root {
-      --bg-base: #07080a;
-      --bg-panel: linear-gradient(165deg, #171c25 0%, #0d1015 55%, #080a0e 100%);
-      --border-steel: rgba(163, 177, 198, 0.14);
-      --border-top-highlight: rgba(255, 255, 255, 0.16);
-      --text-primary: #f8fafc;
-      --text-secondary: #9aa5b4;
-      --neon: #39ff14;
-      --neon-muted: rgba(57, 255, 20, 0.1);
-      --neon-border: rgba(57, 255, 20, 0.34);
-      --danger-bg: rgba(239, 68, 68, 0.1);
-      --danger-border: rgba(239, 68, 68, 0.36);
-      --danger-text: #fca5a5;
-      --tg-blue: #24A1DE;
-      --tg-blue-hover: #2eb0ef;
-      --tg-shadow: rgba(36, 161, 222, 0.32);
-      --body-grad:
-        radial-gradient(ellipse 75% 48% at 50% 0%, rgba(57, 255, 20, 0.08), transparent),
-        radial-gradient(ellipse 60% 45% at 85% 90%, rgba(36, 161, 222, 0.05), transparent),
-        linear-gradient(180deg, #060709 0%, #0b0e13 50%, #07080a 100%);
-    }
-
-    body.light-theme {
-      --bg-base: #eef2f6;
-      --bg-panel: linear-gradient(165deg, #ffffff 0%, #f4f7fb 60%, #e9eef5 100%);
-      --border-steel: rgba(15, 23, 42, 0.14);
-      --border-top-highlight: rgba(255, 255, 255, 0.9);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --neon: #15803d;
-      --neon-muted: rgba(21, 128, 61, 0.1);
-      --neon-border: rgba(21, 128, 61, 0.34);
-      --danger-bg: rgba(220, 38, 38, 0.08);
-      --danger-border: rgba(220, 38, 38, 0.28);
-      --danger-text: #b91c1c;
-      --tg-shadow: rgba(36, 161, 222, 0.24);
-      --body-grad:
-        radial-gradient(ellipse 75% 48% at 50% 0%, rgba(21, 128, 61, 0.08), transparent),
-        radial-gradient(ellipse 60% 45% at 85% 90%, rgba(36, 161, 222, 0.07), transparent),
-        linear-gradient(180deg, #f8fafc 0%, #eef2f6 55%, #e6ecf2 100%);
+      --bg-canvas: #06080c;
+      --card-surface: linear-gradient(155deg, rgba(24, 30, 42, 0.96) 0%, rgba(12, 16, 24, 0.98) 52%, rgba(7, 9, 14, 1) 100%);
+      --card-shine: linear-gradient(115deg, rgba(226, 232, 240, 0.14) 0%, rgba(56, 189, 248, 0.05) 38%, rgba(212, 175, 55, 0.08) 75%, transparent 100%);
+      --border-hairline: rgba(148, 163, 184, 0.16);
+      --border-rim: linear-gradient(135deg, rgba(226, 232, 240, 0.34), rgba(56, 189, 248, 0.18), rgba(212, 175, 55, 0.28));
+      --ink-main: #f8fafc;
+      --ink-sub: #94a3b8;
+      --ink-dim: #64748b;
+      --accent-gold: #e5c158;
+      --accent-ice: #38bdf8;
+      --accent-grad: linear-gradient(95deg, #f8fafc 0%, #e5c158 55%, #38bdf8 100%);
+      --pill-bg: linear-gradient(90deg, rgba(229, 193, 88, 0.12), rgba(56, 189, 248, 0.08));
+      --pill-border: rgba(229, 193, 88, 0.32);
+      --info-bg: rgba(15, 23, 42, 0.65);
+      --tg-primary: linear-gradient(135deg, #29b6f6 0%, #1d8ec7 100%);
+      --tg-shadow: 0 14px 32px -8px rgba(36, 161, 222, 0.45);
+      --reject-bg: rgba(30, 41, 59, 0.45);
+      --reject-hover-bg: rgba(225, 29, 72, 0.12);
+      --reject-hover-border: rgba(244, 63, 94, 0.42);
+      --reject-ink: #fda4af;
+      --confirm-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(229, 193, 88, 0.09));
+      --confirm-border: rgba(56, 189, 248, 0.38);
+      --bg-ambient:
+        radial-gradient(ellipse 75% 45% at 50% -5%, rgba(56, 189, 248, 0.11), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 88% 92%, rgba(229, 193, 88, 0.08), transparent 65%),
+        linear-gradient(180deg, #05070a 0%, #090d14 55%, #06080c 100%);
     }
 
     * {
@@ -61,313 +48,390 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-ambient);
+      color: var(--ink-main);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 20px;
+      padding: 24px 18px;
       -webkit-font-smoothing: antialiased;
-      background-image: var(--body-grad);
-      transition: background-color 0.25s ease, color 0.25s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 82%);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .mono {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .gate-card {
+    .gate-frame {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 520px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-steel);
-      border-top: 1px solid var(--border-top-highlight);
-      border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.42);
+      max-width: 500px;
+      border-radius: 24px;
+      padding: 1px;
+      background: var(--border-rim);
+      box-shadow:
+        0 32px 80px -16px rgba(0, 0, 0, 0.85),
+        0 0 48px -12px rgba(56, 189, 248, 0.14);
+    }
+
+    .gate-card {
+      position: relative;
+      border-radius: 23px;
+      background: var(--card-surface);
+      padding: 34px 28px 30px;
+      overflow: hidden;
       text-align: center;
     }
 
-    .age-badge {
-      display: inline-flex;
+    .gate-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--card-shine);
+      pointer-events: none;
+    }
+
+    .gate-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-meta {
+      display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--neon-muted);
-      border: 1px solid var(--neon-border);
-      color: var(--neon);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(1.65rem, 3.6vw, 2.2rem);
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-    }
-
-    h1 span {
-      color: var(--neon);
-    }
-
-    .gate-lead {
-      font-size: 0.98rem;
-      line-height: 1.6;
-      color: var(--text-secondary);
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 22px;
     }
 
-    .privacy-box {
+    .age-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--accent-gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .pulse-beacon {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e5c158, #38bdf8);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-dim);
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .title-gradient {
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--ink-sub);
+      margin-bottom: 22px;
+    }
+
+    .privacy-panel {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
       text-align: left;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: rgba(128, 128, 128, 0.05);
-      border: 1px solid var(--border-steel);
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--info-bg);
+      border: 1px solid var(--border-hairline);
       margin-bottom: 24px;
     }
 
-    .privacy-box strong {
-      color: var(--text-primary);
+    .shield-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(229, 193, 88, 0.12));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--accent-ice);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    .choices-grid {
+    .privacy-copy {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--ink-sub);
+    }
+
+    .privacy-copy strong {
+      color: var(--ink-main);
+      font-weight: 700;
+    }
+
+    .action-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 12px;
     }
 
-    .btn-yes {
+    .btn-adult {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 15px 16px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: linear-gradient(180deg, var(--tg-blue-hover) 0%, var(--tg-blue) 100%);
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 12px 28px -6px var(--tg-shadow);
-      transition: transform 0.18s ease, filter 0.18s ease;
-    }
-
-    .btn-yes:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .btn-no {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 15px 16px;
-      border-radius: 11px;
-      border: 1px solid var(--border-steel);
-      background: rgba(128, 128, 128, 0.06);
-      color: var(--text-primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .btn-no:hover {
-      transform: translateY(-2px);
-      border-color: var(--danger-border);
-      background: var(--danger-bg);
-    }
-
-    .feedback-box {
-      margin-top: 20px;
+      gap: 9px;
       padding: 15px 16px;
       border-radius: 12px;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      display: none;
-      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--tg-primary);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: var(--tg-shadow);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .feedback-box.is-visible {
-      display: block;
+    .btn-adult:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 18px 36px -8px rgba(36, 161, 222, 0.58);
     }
 
-    .feedback-box.confirmed {
-      background: var(--neon-muted);
-      border: 1px solid var(--neon-border);
-      color: var(--text-primary);
+    .btn-adult:active {
+      transform: scale(0.98);
     }
 
-    .feedback-box.minor {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .direct-tg-fallback {
+    .btn-minor {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 12px;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: var(--tg-blue);
-      color: #ffffff;
+      padding: 15px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--reject-bg);
+      color: var(--ink-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.88rem;
       font-weight: 700;
-      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
-    .float-bulb {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 40;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px solid var(--border-steel);
-      background: var(--bg-panel);
-      color: #facc15;
+    .btn-minor:hover {
+      transform: translateY(-2px);
+      background: var(--reject-hover-bg);
+      border-color: var(--reject-hover-border);
+      color: var(--reject-ink);
+    }
+
+    .btn-minor:active {
+      transform: scale(0.98);
+    }
+
+    .status-banner {
+      margin-top: 20px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      text-align: left;
+      display: none;
+    }
+
+    .status-banner.is-visible {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .status-banner.is-adult {
+      background: var(--confirm-bg);
+      border: 1px solid var(--confirm-border);
+      color: var(--ink-main);
+    }
+
+    .status-banner.is-minor {
+      background: var(--reject-hover-bg);
+      border: 1px solid var(--reject-hover-border);
+      color: var(--reject-ink);
+    }
+
+    .group-jump-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #1d8ec7 0%, #29b6f6 100%);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: filter 0.18s ease, transform 0.18s ease;
     }
 
-    body.light-theme .float-bulb {
-      color: #d97706;
-    }
-
-    .float-bulb:hover {
-      transform: translateY(-2px);
-      border-color: var(--neon-border);
+    .group-jump-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
     }
 
     @media (max-width: 520px) {
-      .choices-grid {
+      .gate-card {
+        padding: 26px 20px 24px;
+      }
+
+      .action-grid {
         grid-template-columns: 1fr;
       }
 
-      .gate-card {
-        padding: 26px 20px;
+      .top-meta {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
 </head>
 <body>
-  <section class="gate-card" aria-label="Verificación de edad +18">
-    <div class="age-badge mono">VERIFICACIÓN DE EDAD +18</div>
+  <div class="gate-frame">
+    <section class="gate-card" aria-label="Confirmación de mayoría de edad">
+      <div class="gate-content">
+        <div class="top-meta">
+          <span class="age-pill mono">
+            <span class="pulse-beacon" aria-hidden="true"></span>
+            ACCESO EXCLUSIVO +18
+          </span>
+          <span class="brand-tag mono">DIEGO JOSE TRADER</span>
+        </div>
 
-    <h1>¿Tenés <span>18 o más</span>?</h1>
-    <p class="gate-lead">
-      Para continuar, confirmá que sos mayor de edad y te redirigimos directo al chat de Diego en Telegram.
-    </p>
+        <h1>¿Tenés <span class="title-gradient">18 años o más</span>?</h1>
+        <p class="subtitle">
+          Para continuar, confirmá que sos mayor de edad y te llevamos directo al <strong>Grupo de Testimonios</strong> de Diego en Telegram.
+        </p>
 
-    <div class="privacy-box">
-      <span aria-hidden="true">🔒</span>
-      <div>
-        <strong>Sin registro de datos:</strong> al pulsar <strong>Sí</strong> confirmás que tenés 18 años o más.
-        <strong>No pedimos tu fecha de nacimiento ni guardamos tu respuesta.</strong>
+        <div class="privacy-panel">
+          <div class="shield-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          </div>
+          <div class="privacy-copy">
+            Al pulsar <strong>Sí, tengo 18 o más</strong> confirmás tu mayoría de edad.
+            <strong>No pedimos tu fecha de nacimiento ni guardamos tu respuesta.</strong>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn-adult" id="btnAdultYes">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.4 4.6L2.9 11.7c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.3-1.6z"/>
+            </svg>
+            Sí, tengo 18 o más
+          </button>
+
+          <button type="button" class="btn-minor" id="btnMinorNo">
+            No, soy menor de 18
+          </button>
+        </div>
+
+        <div class="status-banner is-adult" id="adultBanner" role="status" aria-live="polite">
+          <div>
+            <strong>Mayoría de edad confirmada (+18).</strong> Redirigiendo al <strong>Grupo de Testimonios</strong> de Telegram...
+          </div>
+          <a
+            href="https://t.me/ganaplatacondiego"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group-jump-btn"
+            id="groupDirectLink"
+          >
+            Ir al Grupo de Testimonios ahora →
+          </a>
+        </div>
+
+        <div class="status-banner is-minor" id="minorBanner" role="alert">
+          <strong>Acceso no habilitado:</strong> este contenido es exclusivo para mayores de 18 años. No se guardó ninguna respuesta.
+        </div>
       </div>
-    </div>
-
-    <div class="choices-grid">
-      <button type="button" class="btn-yes" id="confirmAdultBtn">
-        ✓ Sí, tengo 18 o más
-      </button>
-      <button type="button" class="btn-no" id="denyMinorBtn">
-        ✕ No, soy menor de 18
-      </button>
-    </div>
-
-    <div class="feedback-box confirmed" id="confirmedBox" role="status" aria-live="polite">
-      <strong>Edad confirmada (+18).</strong> Redirigiendo al chat privado de <strong>@diegojosetrader</strong> en Telegram...
-      <a
-        href="https://t.me/diegojosetrader?text=%C2%A1Hola%20Diego!%20Confirm%C3%A9%20que%20tengo%2018%20a%C3%B1os%20o%20m%C3%A1s%20y%20quiero%20recibir%20una%20ayuda."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="direct-tg-fallback"
-        id="directTgLink"
-      >
-        Abrir chat de @diegojosetrader ahora →
-      </a>
-    </div>
-
-    <div class="feedback-box minor" id="minorBox" role="alert">
-      <strong>Acceso restringido:</strong> este espacio está destinado únicamente a personas mayores de 18 años. No se guardó ninguna información.
-    </div>
-  </section>
-
-  <button
-    type="button"
-    class="float-bulb"
-    id="themeBulbBtn"
-    title="Cambiar entre apariencia oscura y clara"
-    aria-label="Cambiar entre apariencia oscura y clara"
-  >
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 18h6" />
-      <path d="M10 22h4" />
-      <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
-    </svg>
-  </button>
+    </section>
+  </div>
 
   <script>
-    (function initAgeGate() {
-      const confirmBtn = document.getElementById('confirmAdultBtn');
-      const minorBtn = document.getElementById('denyMinorBtn');
-      const confirmedBox = document.getElementById('confirmedBox');
-      const minorBox = document.getElementById('minorBox');
-      const bulbBtn = document.getElementById('themeBulbBtn');
+    (function initAgeGateToGroup() {
+      const GROUP_URL = 'https://t.me/ganaplatacondiego';
+      const adultBtn = document.getElementById('btnAdultYes');
+      const minorBtn = document.getElementById('btnMinorNo');
+      const adultBanner = document.getElementById('adultBanner');
+      const minorBanner = document.getElementById('minorBanner');
+      const groupLink = document.getElementById('groupDirectLink');
 
-      const tgMessage = encodeURIComponent(
-        '👋 ¡Hola Diego! Confirmé que tengo 18 años o más (sin guardar datos) y quiero recibir una ayuda.'
-      );
-      const tgUrl = `https://t.me/diegojosetrader?text=${tgMessage}`;
-
-      const directLink = document.getElementById('directTgLink');
-      if (directLink) {
-        directLink.href = tgUrl;
+      if (groupLink) {
+        groupLink.href = GROUP_URL;
       }
 
-      confirmBtn?.addEventListener('click', () => {
-        minorBox?.classList.remove('is-visible');
-        confirmedBox?.classList.add('is-visible');
+      adultBtn?.addEventListener('click', () => {
+        minorBanner?.classList.remove('is-visible');
+        adultBanner?.classList.add('is-visible');
 
         setTimeout(() => {
-          window.location.href = tgUrl;
-        }, 450);
+          window.location.href = GROUP_URL;
+        }, 420);
       });
 
       minorBtn?.addEventListener('click', () => {
-        confirmedBox?.classList.remove('is-visible');
-        minorBox?.classList.add('is-visible');
-      });
-
-      bulbBtn?.addEventListener('click', () => {
-        document.body.classList.toggle('light-theme');
+        adultBanner?.classList.remove('is-visible');
+        minorBanner?.classList.add('is-visible');
       });
     })();
   </script>
