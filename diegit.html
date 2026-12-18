@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmación de Edad | Diego Jose Trader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-void: #050506;
+      --bg-grad:
+        radial-gradient(ellipse 80% 52% at 50% -10%, rgba(255, 255, 255, 0.11), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 85% 95%, rgba(212, 212, 216, 0.07), transparent 65%),
+        linear-gradient(165deg, #050506 0%, #0d0e11 50%, #060608 100%);
+      --card-grad:
+        linear-gradient(155deg, rgba(26, 28, 33, 0.94) 0%, rgba(13, 14, 17, 0.97) 55%, rgba(7, 7, 9, 0.99) 100%);
+      --rim-grad:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06) 45%, rgba(212, 212, 216, 0.24));
+      --top-sheen:
+        linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+      --hairline: rgba(255, 255, 255, 0.11);
+      --text-pure: #ffffff;
+      --text-silver: #d4d4d8;
+      --text-muted: #8e9299;
+      --title-grad:
+        linear-gradient(180deg, #ffffff 0%, #e4e4e7 55%, #a1a1aa 100%);
+      --box-grad:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+      --btn-primary-grad:
+        linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+      --btn-primary-ink: #09090b;
+      --btn-secondary-grad:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+      --confirm-bg:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+      --deny-bg:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(16, 16, 18, 0.7) 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-void);
+      background-image: var(--bg-grad);
+      color: var(--text-pure);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .mono-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 22px;
+      padding: 1px;
+      background: var(--rim-grad);
+      box-shadow:
+        0 32px 80px -16px rgba(0, 0, 0, 0.92),
+        0 0 50px -18px rgba(255, 255, 255, 0.14);
+    }
+
+    .mono-card {
+      position: relative;
+      border-radius: 21px;
+      background: var(--card-grad);
+      backdrop-filter: blur(18px);
+      padding: 32px 28px 28px;
+      overflow: hidden;
+    }
+
+    .top-sheen-line {
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: var(--top-sheen);
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .brand-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-pure);
+    }
+
+    .req-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.6vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card-lead {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text-silver);
+      margin-bottom: 20px;
+    }
+
+    .card-lead strong {
+      color: var(--text-pure);
+      font-weight: 700;
+    }
+
+    .privacy-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--box-grad);
+      border: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .lock-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid var(--hairline);
+      color: var(--text-pure);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .privacy-copy {
+      font-size: 0.82rem;
+      line-height: 1.56;
+      color: var(--text-silver);
+    }
+
+    .privacy-copy strong {
+      color: var(--text-pure);
+      font-weight: 700;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+    }
+
+    .btn-yes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: var(--btn-primary-grad);
+      color: var(--btn-primary-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -8px rgba(255, 255, 255, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow: 0 16px 34px -8px rgba(255, 255, 255, 0.36);
+    }
+
+    .btn-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--btn-secondary-grad);
+      color: var(--text-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-no:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--text-pure);
+    }
+
+    .notice-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .notice-box.is-visible {
+      display: block;
+    }
+
+    .notice-box.is-confirmed {
+      background: var(--confirm-bg);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--text-pure);
+    }
+
+    .notice-box.is-denied {
+      background: var(--deny-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-silver);
+    }
+
+    .go-chat-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 16px;
+      border-radius: 9px;
+      background: var(--btn-primary-grad);
+      color: var(--btn-primary-ink);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 520px) {
+      .mono-card {
+        padding: 26px 20px 24px;
+      }
+
+      .actions-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+
+  <div class="mono-frame">
+    <main class="mono-card" aria-label="Verificación de edad">
+      <div class="top-sheen-line"></div>
+
+      <div class="card-header">
+        <span class="brand-title">Diego Jose Trader</span>
+        <span class="req-label">REQUISITO +18</span>
+      </div>
+
+      <h1>¿Tenés 18 años o más?</h1>
+      <p class="card-lead">
+        Para continuar, confirmá que sos mayor de edad y te redirigimos directo al chat de <strong>@Diegojosetrader</strong> en Telegram.
+      </p>
+
+      <div class="privacy-card">
+        <div class="lock-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <div class="privacy-copy">
+          Al pulsar <strong>Sí, tengo 18 o más</strong> confirmás tu mayoría de edad.
+          <strong>No pedimos tu fecha de nacimiento ni guardamos tu respuesta.</strong>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn-yes" id="btnYes">
+          Sí, tengo 18 o más
+        </button>
+        <button type="button" class="btn-no" id="btnNo">
+          No, soy menor de 18
+        </button>
+      </div>
+
+      <div class="notice-box is-confirmed" id="confirmedBox" role="status" aria-live="polite">
+        <div>
+          <strong>Mayoría de edad confirmada.</strong> Redirigiendo al chat de <strong>@Diegojosetrader</strong> en Telegram...
+        </div>
+        <a
+          href="https://t.me/Diegojosetrader?text=Buenas%20Diego%2C%20confirm%C3%A9%20que%20tengo%2018%20a%C3%B1os%20o%20m%C3%A1s%20y%20necesito%20m%C3%A1s%20informaci%C3%B3n."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="go-chat-btn"
+          id="chatLink"
+        >
+          Abrir chat de @Diegojosetrader →
+        </a>
+      </div>
+
+      <div class="notice-box is-denied" id="deniedBox" role="alert">
+        <strong>Acceso restringido:</strong> se requiere ser mayor de 18 años para ingresar. No se guardó ninguna información.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function initMonochromeParticles() {
+      const canvas = document.getElementById('particlesCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let w = 0;
+      let h = 0;
+      let dpr = 1;
+
+      const dots = Array.from({ length: 42 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.9 + Math.random() * 1.8,
+        vx: (Math.random() - 0.5) * 0.00045,
+        vy: -0.00015 - Math.random() * 0.00045,
+        a: 0.12 + Math.random() * 0.36
+      }));
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      function step() {
+        ctx.clearRect(0, 0, w, h);
+        dots.forEach((d) => {
+          if (!reduced) {
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.x > 1.03) d.x = -0.03;
+            if (d.x < -0.03) d.x = 1.03;
+            if (d.y < -0.03) d.y = 1.03;
+          }
+          ctx.beginPath();
+          ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${d.a})`;
+          ctx.fill();
+        });
+        if (!reduced) requestAnimationFrame(step);
+      }
+
+      step();
+    })();
+
+    (function initAgeGate() {
+      const telegramMessage = encodeURIComponent(
+        'Buenas Diego, confirmé que tengo 18 años o más y necesito más información.'
+      );
+      const TARGET_URL = `https://t.me/Diegojosetrader?text=${telegramMessage}`;
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const confirmedBox = document.getElementById('confirmedBox');
+      const deniedBox = document.getElementById('deniedBox');
+      const chatLink = document.getElementById('chatLink');
+
+      if (chatLink) chatLink.href = TARGET_URL;
+
+      btnYes?.addEventListener('click', () => {
+        deniedBox?.classList.remove('is-visible');
+        confirmedBox?.classList.add('is-visible');
+        setTimeout(() => {
+          window.location.href = TARGET_URL;
+        }, 400);
+      });
+
+      btnNo?.addEventListener('click', () => {
+        confirmedBox?.classList.remove('is-visible');
+        deniedBox?.classList.add('is-visible');
+      });
+    })();
+  </script>
+</body>
+</html>
