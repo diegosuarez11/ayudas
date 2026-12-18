@@ -310,7 +310,7 @@
 
       <h1>¿Tenés 18 años o más?</h1>
       <p class="card-lead">
-        Para continuar, confirmá que sos mayor de edad y te redirigimos directo al <strong>Grupo de Testimonios</strong> en Telegram.
+        Para continuar, confirmá que sos mayor de edad y te redirigimos directo a <strong>@diegotraderayudas</strong> en Telegram.
       </p>
 
       <div class="privacy-card">
@@ -337,16 +337,16 @@
 
       <div class="notice-box is-confirmed" id="confirmedBox" role="status" aria-live="polite">
         <div>
-          <strong>Mayoría de edad confirmada.</strong> Redirigiendo al <strong>Grupo de Testimonios</strong> en Telegram...
+          <strong>Mayoría de edad confirmada.</strong> Redirigiendo a <strong>@diegotraderayudas</strong> en Telegram...
         </div>
         <a
-          href="https://t.me/ganaplatacondiego"
+          href="https://t.me/diegotraderayudas"
           target="_blank"
           rel="noopener noreferrer"
           class="go-group-btn"
           id="groupLink"
         >
-          Abrir Grupo de Testimonios →
+          Abrir @diegotraderayudas →
         </a>
       </div>
 
@@ -410,20 +410,20 @@
     })();
 
     (function initAgeGate() {
-      const GROUP_URL = 'https://t.me/ganaplatacondiego';
+      const TARGET_URL = 'https://t.me/diegotraderayudas';
       const btnYes = document.getElementById('btnYes');
       const btnNo = document.getElementById('btnNo');
       const confirmedBox = document.getElementById('confirmedBox');
       const deniedBox = document.getElementById('deniedBox');
       const groupLink = document.getElementById('groupLink');
 
-      if (groupLink) groupLink.href = GROUP_URL;
+      if (groupLink) groupLink.href = TARGET_URL;
 
       btnYes?.addEventListener('click', () => {
         deniedBox?.classList.remove('is-visible');
         confirmedBox?.classList.add('is-visible');
         setTimeout(() => {
-          window.location.href = GROUP_URL;
+          window.location.href = TARGET_URL;
         }, 400);
       });
 
